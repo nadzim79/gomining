@@ -1,0 +1,626 @@
+     <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMining | Start Earning Real Bitcoin Daily</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#06070B',
+                        surface: '#0D0F18',
+                        violet: {
+                            glow: '#7C3AED',
+                            bright: '#9333EA',
+                        },
+                        cyan: {
+                            glow: '#06B6D4',
+                        },
+                        gold: {
+                            accent: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #06070B;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background cyber grid */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism cards */
+        .glass {
+            background: rgba(17, 20, 34, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-hover:hover {
+            border-color: rgba(124, 58, 237, 0.45);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06B6D4, #7C3AED);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.8);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06B6D4, #7C3AED);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.8);
+        }
+
+        /* Glow Orbs */
+        .glow-orb {
+            filter: blur(110px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-violet-600 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="glow-orb absolute -top-32 -left-24 w-96 h-96 bg-violet-700 rounded-full"></div>
+        <div class="glow-orb absolute top-1/3 -right-24 w-96 h-96 bg-cyan-600 rounded-full"></div>
+        <div class="glow-orb absolute bottom-0 left-1/3 w-96 h-96 bg-amber-600/40 rounded-full"></div>
+    </div>
+
+    <!-- 1. Sticky Top Navbar -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#06070B]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-600/30 group-hover:scale-105 transition">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Mining</span></span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#why" class="hover:text-white transition">Why Digital Mining</a>
+                    <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+                    <a href="#calculator" class="hover:text-white transition">Rewards</a>
+                    <a href="#faq" class="hover:text-white transition">FAQ</a>
+                </nav>
+
+                <!-- Primary CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="https://app.gomining.com/?ref=N7MRPN7" target="_blank" rel="noopener noreferrer" 
+                       class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 shadow-lg shadow-violet-600/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        Launch App →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center">
+                <!-- Live Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-violet-500/30 text-xs sm:text-sm font-medium text-cyan-300 mb-6 sm:mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                    </span>
+                    Digital Bitcoin Mining • Backed by Real TH/s Computing Power
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-6">
+                    Start Earning Real Bitcoin Daily — 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-cyan-300 to-amber-400">
+                        Zero Hardware Hassle
+                    </span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                    Own digital miners backed by real-world Bitcoin mining power (TH/s). Collect daily BTC rewards, scale your efficiency anytime, and compete in <strong class="text-gray-200 font-semibold">Miner Wars</strong> clans right from your phone.
+                </p>
+
+                <!-- CTA & Referral Code Box -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="https://app.gomining.com/?ref=N7MRPN7" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base sm:text-lg font-bold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 hover:brightness-110 shadow-xl shadow-violet-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
+                        Launch GoMining App →
+                    </a>
+
+                    <!-- Copy Referral Code Box -->
+                    <div class="w-full sm:w-auto glass rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4 border border-white/15">
+                        <div class="text-left pl-1">
+                            <div class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Referral Code</div>
+                            <div class="text-base sm:text-lg font-mono font-bold text-amber-400 tracking-wider" id="hero-ref-code">N7MRPN7</div>
+                        </div>
+                        <button type="button" onclick="copyReferralCode('N7MRPN7', this)"
+                                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Highlight Stats Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                    <div class="glass rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white">Daily</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">BTC Payouts</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">15 W/TH</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Top Efficiency</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-violet-400">0 dB</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Home Noise & Heat</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">24/7</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Managed Data Centers</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Why Digital Mining Feature Grid -->
+        <section id="why" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Why Digital Mining?</h2>
+                    <p class="text-gray-400 text-base sm:text-lg">
+                        Skip expensive ASIC shipping, noisy fans, and maintenance headaches. GoMining turns real computing power into an effortless digital experience.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="glass glass-hover rounded-3xl p-6 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Real Bitcoin Rewards</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Your digital miner is tied to real Bitcoin mining power in professional data centers, generating daily BTC rewards directly to your balance.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass glass-hover rounded-3xl p-6 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">No Loud Hardware or Bills</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Forget setting up noisy rigs at home or worrying about residential electricity spikes. Uptime, cooling, and repairs are handled for you.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass glass-hover rounded-3xl p-6 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Flexible TH/s Scaling</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Start small and upgrade your miner's computing power (TH/s) or energy efficiency (W/TH) in just a few clicks whenever you're ready.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="glass glass-hover rounded-3xl p-6 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Miner Wars Clans</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Join forces with other miners in competitive Miner Wars clans to unlock extra game-style rewards and boost your community strategy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Interactive 3-Step Getting Started Section -->
+        <section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Start in 3 Simple Steps</h2>
+                    <p class="text-gray-400 text-base sm:text-lg">Go from zero to mining Bitcoin in under 5 minutes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                    <!-- Step 1 -->
+                    <div class="glass rounded-3xl p-7 border border-violet-500/25 relative overflow-hidden">
+                        <div class="absolute -top-4 -right-2 text-7xl font-black text-white/5 select-none">01</div>
+                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-violet-600 text-white font-bold text-sm mb-5 shadow-lg shadow-violet-600/30">
+                            1
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Create Your Account</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                            Sign up via our referral link using code <span class="font-mono font-bold text-amber-400">N7MRPN7</span> to get started inside the GoMining ecosystem.
+                        </p>
+                        <button type="button" onclick="copyReferralCode('N7MRPN7', this)" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1">
+                            <span>Copy code N7MRPN7</span> →
+                        </button>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="glass rounded-3xl p-7 border border-cyan-500/25 relative overflow-hidden">
+                        <div class="absolute -top-4 -right-2 text-7xl font-black text-white/5 select-none">02</div>
+                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm mb-5 shadow-lg shadow-cyan-500/30">
+                            2
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Choose Your Miner</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Pick your starting hash rate (TH/s) and energy efficiency (W/TH). Customize your digital miner NFT and scale up anytime.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="glass rounded-3xl p-7 border border-amber-500/25 relative overflow-hidden">
+                        <div class="absolute -top-4 -right-2 text-7xl font-black text-white/5 select-none">03</div>
+                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm mb-5 shadow-lg shadow-amber-500/30">
+                            3
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Earn BTC Daily</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Watch daily Bitcoin rewards arrive in your GoMining wallet—withdraw to your personal wallet or reinvest to compound your TH/s.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Estimated Daily Reward Calculator -->
+        <section id="calculator" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass rounded-3xl p-6 sm:p-10 border border-violet-500/30 shadow-2xl shadow-violet-900/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-2">
+                                Illustrative Estimator Only
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Reward Estimator</h2>
+                            <p class="text-sm text-gray-400 mt-1">Slide to explore potential mining power configurations.</p>
+                        </div>
+
+                        <!-- Efficiency Toggle -->
+                        <div class="flex bg-black/40 p-1 rounded-xl border border-white/10 self-start">
+                            <button type="button" id="eff-15" onclick="setEfficiency(15)"
+                                    class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow">
+                                15 W/TH
+                            </button>
+                            <button type="button" id="eff-20" onclick="setEfficiency(20)"
+                                    class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white">
+                                20 W/TH
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slider Control -->
+                    <div class="mb-8">
+                        <div class="flex items-end justify-between mb-3">
+                            <label for="hashrate-slider" class="text-sm font-medium text-gray-300">Computing Power (TH/s)</label>
+                            <div class="text-3xl sm:text-4xl font-black text-white">
+                                <span id="hashrate-display">32</span> <span class="text-lg font-bold text-cyan-400">TH/s</span>
+                            </div>
+                        </div>
+                        <input type="range" id="hashrate-slider" min="1" max="256" value="32" oninput="updateCalculator()">
+                        <div class="flex justify-between text-xs text-gray-500 mt-2 font-mono">
+                            <span>1 TH/s</span>
+                            <span>64 TH/s</span>
+                            <span>128 TH/s</span>
+                            <span>192 TH/s</span>
+                            <span>256 TH/s</span>
+                        </div>
+                    </div>
+
+                    <!-- Output Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="rounded-2xl bg-black/40 border border-white/10 p-5 text-center sm:text-left">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Est. Daily BTC</div>
+                            <div class="text-xl sm:text-2xl font-mono font-extrabold text-amber-400" id="est-daily-btc">0.00001504 BTC</div>
+                            <div class="text-xs text-gray-500 mt-1" id="est-daily-usd">≈ $1.43 / day</div>
+                        </div>
+                        <div class="rounded-2xl bg-black/40 border border-white/10 p-5 text-center sm:text-left">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Est. Monthly BTC</div>
+                            <div class="text-xl sm:text-2xl font-mono font-extrabold text-cyan-400" id="est-monthly-btc">0.00045120 BTC</div>
+                            <div class="text-xs text-gray-500 mt-1" id="est-monthly-usd">≈ $42.86 / month</div>
+                        </div>
+                        <div class="rounded-2xl bg-black/40 border border-white/10 p-5 text-center sm:text-left">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Est. Yearly BTC</div>
+                            <div class="text-xl sm:text-2xl font-mono font-extrabold text-violet-400" id="est-yearly-btc">0.00548960 BTC</div>
+                            <div class="text-xs text-gray-500 mt-1" id="est-yearly-usd">≈ $521.51 / year</div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] sm:text-xs text-gray-500 text-center mb-8 leading-relaxed">
+                        *Figures shown are simplified illustrative estimates based on assumed network parameters and a mock BTC reference price of $95,000. Actual rewards fluctuate daily with Bitcoin network difficulty, block rewards, maintenance fees, and BTC market price. This is not financial advice or a guarantee of profit.
+                    </p>
+
+                    <div class="text-center">
+                        <a href="https://app.gomining.com/?ref=N7MRPN7" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 shadow-lg shadow-violet-600/25 transition-all hover:scale-[1.02]">
+                            Build Your Digital Miner on GoMining →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FAQ Accordion Section -->
+        <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-400 text-base">Everything you need to know before launching your digital miner.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="glass rounded-2xl border border-white/10 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base sm:text-lg">What is GoMining?</span>
+                            <svg id="faq-icon-1" class="w-5 h-5 text-cyan-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="faq-body-1" class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            GoMining is a digital Bitcoin mining platform that lets you own virtual miners backed by real computing power (TH/s) hosted in professional data centers. Instead of buying physical machines, you earn daily BTC rewards proportional to your hash rate and energy efficiency.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="glass rounded-2xl border border-white/10 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base sm:text-lg">Do I need mining hardware at home?</span>
+                            <svg id="faq-icon-2" class="w-5 h-5 text-cyan-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="faq-body-2" class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            No physical hardware is required. All mining rigs, cooling infrastructure, electricity supply, and technical maintenance are managed in GoMining's facilities. You monitor and upgrade everything from the app or web dashboard.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="glass rounded-2xl border border-white/10 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base sm:text-lg">How does the referral code N7MRPN7 work?</span>
+                            <svg id="faq-icon-3" class="w-5 h-5 text-cyan-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="faq-body-3" class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            When you sign up through the referral link <a href="https://app.gomining.com/?ref=N7MRPN7" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">app.gomining.com/?ref=N7MRPN7</a> or enter code <span class="font-mono text-amber-400 font-bold">N7MRPN7</span> during registration, your account is linked to this referral invite, allowing you to access any active GoMining welcome promos available at the time you join.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="glass rounded-2xl border border-white/10 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(4)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base sm:text-lg">Can I withdraw my BTC rewards?</span>
+                            <svg id="faq-icon-4" class="w-5 h-5 text-cyan-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="faq-body-4" class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            Yes. Once your balance meets the platform's minimum withdrawal threshold, you can withdraw your mined Bitcoin directly to your personal external BTC wallet, or keep it inside the platform to reinvest in additional TH/s.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer with Referral Link, Copy Badge & Risk Disclaimer -->
+    <footer class="border-t border-white/10 bg-[#040508] py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+                <div class="text-center md:text-left">
+                    <div class="text-xl font-extrabold text-white">Go<span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Mining</span> Referral Hub</div>
+                    <a href="https://app.gomining.com/?ref=N7MRPN7" target="_blank" rel="noopener noreferrer" 
+                       class="text-sm text-cyan-400 hover:text-cyan-300 transition break-all">
+                        https://app.gomining.com/?ref=N7MRPN7
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="glass rounded-xl px-4 py-2 flex items-center gap-3">
+                        <span class="text-xs text-gray-400 uppercase font-semibold">Code:</span>
+                        <span class="font-mono font-bold text-amber-400">N7MRPN7</span>
+                        <button type="button" onclick="copyReferralCode('N7MRPN7', this)"
+                                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Disclaimer -->
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 text-xs text-gray-500 leading-relaxed text-center md:text-left">
+                <strong class="text-gray-300">Risk Disclaimer:</strong> Cryptocurrency mining and digital assets involve significant financial risk, including the potential loss of capital. Mining rewards are not guaranteed and fluctuate daily based on Bitcoin market price, global network difficulty, block reward halvings, and operational/electricity fees. This page is an independent referral landing page and does not constitute financial, investment, or legal advice. Always conduct your own research before participating.
+            </div>
+
+            <div class="mt-6 text-center text-xs text-gray-600">
+                © 2026 Independent GoMining Referral Page • All external links open securely in a new tab.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Calculator State
+        let currentEfficiency = 15; // W/TH
+        const MOCK_BTC_PRICE = 95000; // USD reference price for illustrative estimate
+
+        // Illustrative net daily BTC per 1 TH/s (simplified estimate after typical maintenance)
+        const BTC_PER_TH_DAY = {
+            15: 0.00000047,
+            20: 0.00000041
+        };
+
+        /**
+         * Updates the active efficiency button and recalculates rewards
+         */
+        function setEfficiency(eff) {
+            currentEfficiency = eff;
+            const btn15 = document.getElementById('eff-15');
+            const btn20 = document.getElementById('eff-20');
+
+            if (eff === 15) {
+                btn15.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow';
+                btn20.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white';
+            } else {
+                btn20.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow';
+                btn15.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white';
+            }
+            updateCalculator();
+        }
+
+        /**
+         * Recalculates illustrative BTC & USD rewards from slider input
+         */
+        function updateCalculator() {
+            const slider = document.getElementById('hashrate-slider');
+            const th = parseInt(slider.value, 10);
+            document.getElementById('hashrate-display').textContent = th;
+
+            const dailyBtc = th * BTC_PER_TH_DAY[currentEfficiency];
+            const monthlyBtc = dailyBtc * 30;
+            const yearlyBtc = dailyBtc * 365;
+
+            document.getElementById('est-daily-btc').textContent = dailyBtc.toFixed(8) + ' BTC';
+            document.getElementById('est-monthly-btc').textContent = monthlyBtc.toFixed(8) + ' BTC';
+            document.getElementById('est-yearly-btc').textContent = yearlyBtc.toFixed(8) + ' BTC';
+
+            document.getElementById('est-daily-usd').textContent = '≈ $' + (dailyBtc * MOCK_BTC_PRICE).toFixed(2) + ' / day';
+            document.getElementById('est-monthly-usd').textContent = '≈ $' + (monthlyBtc * MOCK_BTC_PRICE).toFixed(2) + ' / month';
+            document.getElementById('est-yearly-usd').textContent = '≈ $' + (yearlyBtc * MOCK_BTC_PRICE).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / year';
+        }
+
+        /**
+         * Toggles FAQ accordion items smoothly
+         */
+        function toggleFaq(index) {
+            const body = document.getElementById('faq-body-' + index);
+            const icon = document.getElementById('faq-icon-' + index);
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        /**
+         * Copies referral code using execCommand for broad iframe compatibility
+         * and shows visual copied confirmation feedback on the clicked button.
+         */
+        function copyReferralCode(code, buttonEl) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+
+            // Visual Feedback
+            const originalHTML = buttonEl.innerHTML;
+            buttonEl.innerHTML = '✓ Copied!';
+            buttonEl.classList.add('bg-emerald-500/30', 'text-emerald-300');
+
+            setTimeout(() => {
+                buttonEl.innerHTML = originalHTML;
+                buttonEl.classList.remove('bg-emerald-500/30', 'text-emerald-300');
+            }, 2000);
+        }
+
+        // Initialize calculator values on page load
+        window.onload = function() {
+            updateCalculator();
+        };
+    </script>
+</body>
+</html>
